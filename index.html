@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>NovaOke - Professional Karaoke System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-left">
+                <div class="logo">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 18V5l12-2v13"/>
+                        <circle cx="6" cy="18" r="3"/>
+                        <circle cx="18" cy="16" r="3"/>
+                    </svg>
+                    <span>NovaOke</span>
+                </div>
+                <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle menu">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="3" y1="6" x2="21" y2="6"/>
+                        <line x1="3" y1="12" x2="21" y2="12"/>
+                        <line x1="3" y1="18" x2="21" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="header-right">
+                <div class="connection-status">
+                    <span class="status-dot"></span>
+                    <span class="status-text">System Ready</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Left Sidebar - Search & Queue -->
+            <aside class="sidebar" id="sidebar">
+                <div class="sidebar-toggle">
+                    <button class="sidebar-close" id="sidebarClose" aria-label="Close sidebar">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="18" y1="6" x2="6" y2="18"/>
+                            <line x1="6" y1="6" x2="18" y2="18"/>
+                        </svg>
+                    </button>
+                </div>
+                
+                <div class="search-section">
+                    <div class="search-box">
+                        <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"/>
+                            <path d="m21 21-4.3-4.3"/>
+                        </svg>
+                        <input type="text" id="searchInput" placeholder="Search karaoke tracks..." autocomplete="off">
+                        <button id="searchBtn" class="btn-search">Search</button>
+                    </div>
+                </div>
+
+                <div class="results-section" id="resultsSection">
+                    <div class="section-header">
+                        <h3>Search Results</h3>
+                        <span class="result-count" id="resultCount"></span>
+                    </div>
+                    <div class="results-list" id="resultsList">
+                        <div class="empty-state">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <circle cx="11" cy="11" r="8"/>
+                                <path d="m21 21-4.3-4.3"/>
+                            </svg>
+                            <p>Search for songs to begin</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="queue-section">
+                    <div class="section-header">
+                        <h3>Queue</h3>
+                        <span class="queue-count" id="queueCount">0</span>
+                    </div>
+                    <div class="queue-list" id="queueList">
+                        <div class="empty-state">
+                            <p>Queue is empty</p>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Sidebar Overlay for Mobile -->
+            <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+            <!-- Center - Video Player -->
+            <main class="player-main">
+                <div class="video-container">
+                    <!-- Idle Video (shown when no music is playing) -->
+                    <video id="idleVideo" class="idle-video" muted loop playsinline autoplay>
+                        <source src="https://ik.imagekit.io/0sf7uub8b/Sources/novaoke/The%20Platinum%20Karaoke%203D%20Dance%20_2%20-%20Markyyy%20L.%20(480p,%20h264).mp4" type="video/mp4">
+                    </video>
+                    
+                    <!-- YouTube Player Container -->
+                    <div id="ytPlayerContainer" class="youtube-player-container" style="display: none;">
+                        <div id="ytPlayer"></div>
+                    </div>
+                    
+                    <div class="video-overlay"></div>
+                    
+                    <!-- Score Overlay -->
+                    <div id="scoreOverlay" class="score-overlay">
+                        <div class="score-content">
+                            <div class="score-label">Score</div>
+                            <div class="score-value" id="overlayScore">0</div>
+                            <div class="score-grade" id="overlayGrade">F</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Now Playing -->
+                <div class="now-playing">
+                    <div class="np-info">
+                        <span class="np-badge" id="npBadge">Ready</span>
+                        <span class="np-title" id="nowPlayingTitle">Select a track to start</span>
+                    </div>
+                    <div class="np-score" id="liveScore">—</div>
+                </div>
+
+                <!-- Transport Controls -->
+                <div class="transport-controls">
+                    <div class="control-group">
+                        <button id="prevBtn" class="btn-control" title="Previous">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/>
+                            </svg>
+                        </button>
+                        <button id="playPauseBtn" class="btn-control btn-play" title="Play/Pause">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                <path id="playIcon" d="M8 5v14l11-7z"/>
+                                <path id="pauseIcon" d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" style="display:none"/>
+                            </svg>
+                        </button>
+                        <button id="nextBtn" class="btn-control" title="Next">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <div class="progress-section">
+                        <span class="time-display" id="timeElapsed">0:00</span>
+                        <div class="progress-bar" id="progressBar">
+                            <div class="progress-fill" id="progressFill"></div>
+                        </div>
+                        <span class="time-display" id="timeDuration">0:00</span>
+                    </div>
+
+                    <div class="control-group">
+                        <button id="micBtn" class="btn-control btn-mic" title="Microphone">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+                                <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                                <line x1="12" y1="19" x2="12" y2="22"/>
+                            </svg>
+                            <span>Mic</span>
+                        </button>
+                    </div>
+                </div>
+            </main>
+
+            <!-- Right Panel - Effects -->
+            <aside class="effects-panel" id="effectsPanel">
+                <button class="effects-toggle-btn" id="effectsToggle" aria-label="Toggle effects panel">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M4 21v-7"/>
+                        <path d="M4 10V3"/>
+                        <path d="M12 21v-9"/>
+                        <path d="M12 8V3"/>
+                        <path d="M20 21v-5"/>
+                        <path d="M20 12V3"/>
+                        <line x1="1" y1="14" x2="7" y2="14"/>
+                        <line x1="9" y1="8" x2="15" y2="8"/>
+                        <line x1="17" y1="16" x2="23" y2="16"/>
+                    </svg>
+                </button>
+                <div class="effects-content">
+                    <div class="panel-header">
+                        <h3>Audio Effects</h3>
+                        <button id="resetEffects" class="btn-reset">Reset</button>
+                    </div>
+                    <div class="effects-list" id="fxPanel">
+                        <!-- Effects will be rendered here -->
+                    </div>
+                    <div class="visualizer-section">
+                        <canvas id="vizCanvas" width="200" height="60" class="visualizer-canvas"></canvas>
+                    </div>
+                </div>
+            </aside>
+        </div>
+
+        <!-- Toast Notification -->
+        <div id="toast" class="toast"></div>
+    </div>
+
+    <!-- Score Sound Effect (Hidden Audio Element) -->
+    <audio id="scoreSound" preload="auto">
+        <source src="https://ik.imagekit.io/0sf7uub8b/Sources/novaoke/Platinum%20Karaoke%20Score%20100%20sound%20effect%20-%20MLG%20Gamers%20GANG.mp3" type="audio/mpeg">
+    </audio>
+
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>
